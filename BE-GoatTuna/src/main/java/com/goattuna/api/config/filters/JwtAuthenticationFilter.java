@@ -1,0 +1,73 @@
+package com.goattuna.api.config.filters;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+import com.goattuna.api.common.constants.Constant;
+import com.goattuna.api.models.entities.RefreshToken;
+import com.goattuna.api.services.JwtService;
+import com.goattuna.api.services.RefreshTokenService;
+
+import java.io.IOException;
+import java.util.Arrays;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    private final UserDetailsService userDetailsService;
+    private final RefreshTokenService refreshTokenService;
+    private final JwtService jwtService;
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        String path = request.getRequestURI();
+        return Arrays.stream(Constant.PUBLIC_ENDPOINTS).anyMatch(path::startsWith);
+    }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
+        String path = request.getRequestURI();
+        if(Constant.REFRESH_TOKEN_ENDPOINT.equals(path)){
+            handleRefreshTokenRequest(request, response, filterChain);
+            return;
+        }
+        handleNormalRequest(request, response, filterChain);
+    }
+
+    private void handleRefreshTokenRequest(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException{
+        String refreshToken = request.getHeader(Constant.REFRESH_TOKEN);
+        if(refreshToken != null){
+            RefreshToken validatedToken = refreshTokenService.validateRefreshToken(refreshToken);
+            String username = validatedToken.getUser().getUsername();
+            setAuthenticationToSecurityContext(username);
+        }
+        filterChain.doFilter(request, response);
+    }
+
+    private void handleNormalRequest(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+        throws ServletException, IOException{
+        String token = jwtService.getToken(request);
+        if (token != null && jwtService.validateToken(token)) {
+            String username = jwtService.extractEmail(token); // assuming extractEmail extracts subject (username)
+            setAuthenticationToSecurityContext(username);
+        }
+        filterChain.doFilter(request, response);
+    }
+
+    private void setAuthenticationToSecurityContext(String username) {
+        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+    }
+}

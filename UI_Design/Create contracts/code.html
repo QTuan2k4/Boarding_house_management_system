@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lập Hợp Đồng Mới - PropertEase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "inverse-on-surface": "#ecf1ff",
+                "surface-container-highest": "#d8e3fb",
+                "background": "#f9f9ff",
+                "surface-container-high": "#dee8ff",
+                "on-surface": "#111c2d",
+                "on-tertiary-fixed": "#07006c",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#c3c0ff",
+                "primary-container": "#4f46e5",
+                "on-secondary-fixed": "#001e2f",
+                "surface-container": "#e7eeff",
+                "on-primary-fixed": "#0f0069",
+                "surface-bright": "#f9f9ff",
+                "tertiary-fixed-dim": "#c0c1ff",
+                "primary-fixed-dim": "#c3c0ff",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#4d44e3",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#e1e0ff",
+                "on-tertiary-container": "#d9d8ff",
+                "inverse-surface": "#263143",
+                "tertiary-container": "#4b4dd8",
+                "on-primary": "#ffffff",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-dim": "#cfdaf2",
+                "tertiary": "#3130c0",
+                "on-surface-variant": "#464555",
+                "on-secondary-container": "#004666",
+                "on-primary-container": "#dad7ff",
+                "on-background": "#111c2d",
+                "primary": "#3525cd",
+                "secondary-fixed": "#c9e6ff",
+                "surface": "#f9f9ff",
+                "outline-variant": "#c7c4d8",
+                "on-secondary-fixed-variant": "#004c6e",
+                "outline": "#777587",
+                "on-tertiary-fixed-variant": "#2f2ebe",
+                "secondary-container": "#39b8fd",
+                "on-primary-fixed-variant": "#3323cc",
+                "surface-container-low": "#f0f3ff",
+                "secondary-fixed-dim": "#89ceff",
+                "secondary": "#006591",
+                "primary-fixed": "#e2dfff",
+                "surface-container-lowest": "#ffffff",
+                "surface-variant": "#d8e3fb",
+                "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "md": "1rem",
+                "xl": "2.5rem",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "lg": "1.5rem",
+                "xs": "0.5rem",
+                "sm": "0.75rem",
+                "base": "4px",
+                "container-max": "1280px"
+              },
+              "fontFamily": {
+                "headline-sm": ["Inter"],
+                "body-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "display-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "display-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"]
+              },
+              "fontSize": {
+                "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-lg px-md space-y-base bg-surface-container-low w-[280px] shrink-0 border-r border-outline-variant/30">
+<div class="flex items-center gap-sm px-sm mb-xl">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">PropertEase</h1>
+<p class="text-label-sm text-on-surface-variant">Boarding Mgmt</p>
+</div>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined">description</span>
+                Hợp đồng
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">bed</span>
+                Quản lý phòng
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                Khách thuê
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Tài chính
+            </a>
+</nav>
+<div class="pt-lg border-t border-outline-variant/30 space-y-base">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Trợ giúp
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Đăng xuất
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="h-16 flex justify-between items-center w-full px-gutter bg-surface shadow-sm z-10">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-xs">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Tạo hợp đồng mới</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center bg-surface-container-low px-sm py-xs rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-body-md">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-48" placeholder="Tìm kiếm nhanh..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Manager" class="w-9 h-9 rounded-full border-2 border-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClcwusrggxNAuQsWD1A1_MljGeRN_bE9fJByTvNlr02lgBkaF5UZejENST8vcagtG76n2xjEDlrv7X3vZ685AniCgKNb1lNsjGcyLucpXReEzeMdHxY56yBKAyLf8fCLybtkGa-2LTvEkeOLbkOaLapSyCos1QkkGtfRpYcTpKR-rrvjLGJfpYU-aUY2wPRE5L6c6CfammuCqONoeOo78C217t-w68gMgv9bbB8tnXjfKZSmN_0MkbRUMU82l4Kdi5EHikqm2mZdyq"/>
+</div>
+</header>
+<!-- Stepper -->
+<div class="bg-white border-b border-outline-variant/30 px-gutter py-md">
+<div class="max-w-4xl mx-auto flex items-center justify-between">
+<div class="flex flex-col items-center group cursor-pointer" onclick="goToStep(1)">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary font-bold mb-base ring-4 ring-primary-container/20" id="step-1-indicator">1</div>
+<span class="text-label-sm font-semibold text-primary">Người thuê</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-md -mt-5"></div>
+<div class="flex flex-col items-center group cursor-pointer" onclick="goToStep(2)">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-highest text-on-surface-variant font-bold mb-base" id="step-2-indicator">2</div>
+<span class="text-label-sm font-medium text-on-surface-variant">Chọn phòng</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-md -mt-5"></div>
+<div class="flex flex-col items-center group cursor-pointer" onclick="goToStep(3)">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-highest text-on-surface-variant font-bold mb-base" id="step-3-indicator">3</div>
+<span class="text-label-sm font-medium text-on-surface-variant">Dịch vụ &amp; Chỉ số</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-md -mt-5"></div>
+<div class="flex flex-col items-center group cursor-pointer" onclick="goToStep(4)">
+<div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-highest text-on-surface-variant font-bold mb-base" id="step-4-indicator">4</div>
+<span class="text-label-sm font-medium text-on-surface-variant">Thời hạn &amp; Cọc</span>
+</div>
+</div>
+</div>
+<!-- Canvas Area -->
+<div class="flex-1 overflow-y-auto p-gutter bg-background">
+<div class="max-w-4xl mx-auto">
+<!-- Step 1: Chọn người thuê -->
+<section class="step-transition" id="step-content-1">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Thông tin khách thuê</h3>
+<p class="text-body-md text-on-surface-variant">Tìm kiếm người dùng hiện có hoặc tạo thông tin mới.</p>
+</div>
+<button class="px-md py-sm bg-secondary-container text-on-secondary-container font-label-md rounded-xl flex items-center gap-xs hover:opacity-90 transition-all" onclick="toggleNewUserForm()">
+<span class="material-symbols-outlined">person_add</span>
+                            Thêm khách mới
+                        </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<div class="lg:col-span-12">
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="w-full pl-xl pr-md py-md bg-white border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all text-body-md" placeholder="Tìm theo tên, số điện thoại hoặc CMND..." type="text"/>
+</div>
+</div>
+<!-- User List Cards -->
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="p-md bg-white rounded-xl custom-shadow border-2 border-primary flex items-center gap-md cursor-pointer">
+<img alt="Tenant 1" class="w-14 h-14 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJup1_GBP2yZibktJKork6DuHUZGLrp6CdePE787C1aBGgc3KgiXpvqwRpQ5XjivzCr1Q1S4d4shxRhmqumDYLWykTZN-8MSP4VGAmm7sdkxr_n-kEXInPkXdGfWS73ZMv-t3vHUQRYgABU3tTst6U8yAqe5-tTmmgi0oM8E-mdFfi41r6qO58exHMdGurAxdPyrmXgEBKsNxE9-482_c8o0UNPZUwOf-iVNH4zsZ1NUFjweRP62OYhBHHXR9DD42SQv3OzUkrzBi_"/>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Nguyễn Văn An</p>
+<p class="text-label-sm text-on-surface-variant">0987 654 321</p>
+<p class="text-label-sm text-on-surface-variant">CMND: 123456789</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="p-md bg-white rounded-xl custom-shadow border border-transparent hover:border-outline-variant transition-all flex items-center gap-md cursor-pointer">
+<img alt="Tenant 2" class="w-14 h-14 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkoCUVgti4i0qJAoc9sGdx9eYxBJ7hO7Cp5bL6pb2tirUW4LWUxNt3wvZGwc9SxZCr-m3SN6akxM8GjhzH6Y_HZWm1iVEcBsLz4vduTZjHby6Rlwm4jkJkWbUMeEdEqbMy6Ctf0lQ6DNIU9qlPRzgThvS_ijaY8MjqTMb1hZjRdO_T3101s_SeYbxphQLnWWgtDw6hGqcuaK0nt4tgtXCLa15DlHVB_55qTohbFrjU_N8WVaE8gF4CsadYLwQBKQlTPhwJsPywHBhQ"/>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Lê Thị Bình</p>
+<p class="text-label-sm text-on-surface-variant">0912 345 678</p>
+<p class="text-label-sm text-on-surface-variant">CMND: 987654321</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 2: Chọn phòng (Chỉ hiện phòng trống) -->
+<section class="hidden step-transition" id="step-content-2">
+<h3 class="font-headline-md text-headline-md mb-xs">Chọn phòng trống</h3>
+<p class="text-body-md text-on-surface-variant mb-lg">Danh sách các phòng hiện đang sẵn sàng để cho thuê.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Room Card -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow border-2 border-primary flex flex-col cursor-pointer relative">
+<div class="h-32 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A brightly lit, modern minimalist bedroom with clean white walls and light wood flooring. A single large window lets in soft morning sunlight. The furniture is contemporary and sparse, including a tidy bed with gray linens and a small wooden desk. The overall atmosphere is peaceful, organized, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdo_aT5RrcjD-bGP1qcfoZSSueMd8VAJRUafB_s6hoYR11Mjqd-mCVV3r52kAkQh_GC1tnqfm3-Ga-qKB4o5voBsMLf0LfJ4rEpwXmbO3C_yBhMggrCoT7LojQPdeYyyjcxAEMepYe1zUt3MijjCY4ajUf4jZc7hlqmDKvEQy1v1afFqxMxIwgckf1hTTMH19ZobkM8wrumNDflZmA0Zd_JpVs6gzq5C4awJECkb6HLKQZAbcghozIULpepvdtHnQS2hl0lxLCcmoK"/>
+</div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-sm text-headline-sm">Phòng P.302</h4>
+<span class="px-xs py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase rounded-md">Trống</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-md">Tầng 3 • 25m² • Có ban công</p>
+<div class="text-primary font-bold text-headline-sm">3.500.000đ<span class="text-label-sm font-normal text-on-surface-variant">/tháng</span></div>
+</div>
+<div class="absolute top-2 right-2 bg-primary text-on-primary rounded-full p-1">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+</div>
+<!-- Room Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:border-primary-container transition-all flex flex-col cursor-pointer border border-transparent">
+<div class="h-32 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern studio apartment interior designed with a sleek and industrial aesthetic. Large windows reveal a city view, and the room features high ceilings with exposed concrete textures. A compact kitchen area with dark cabinetry is visible. The lighting is warm and atmospheric, creating a premium urban living feel with high contrast and deep indigo tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxDCTUM8JbzREl7hTg7Je9KRcbh2954mJTf-0agZiSUq8QMK3xJdklNFYxqlkuCtttwfVFPLyjGnWHrWdBCtmRy1PLvrWBxaR5AaCyF_jERVwFduSxTm1INS3iG5Y0O9ZaELwcuCT0QzEPW_PJaBbVAGhJwnJQp6wRphr1XAF9k52LwxyUD5Tk35ZZJy5DWvqK8wE0i0DRAvE3Mzs5lTFKjTb_skxH_xxudIcmjgNnuLtdL9kqzQ8q7VQHFRzlv7UyTN-KhLn9ZyaP"/>
+</div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-sm text-headline-sm">Phòng P.105</h4>
+<span class="px-xs py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase rounded-md">Trống</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-md">Tầng 1 • 20m² • Cửa sổ lớn</p>
+<div class="text-primary font-bold text-headline-sm">3.000.000đ<span class="text-label-sm font-normal text-on-surface-variant">/tháng</span></div>
+</div>
+</div>
+<!-- Room Card 3 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:border-primary-container transition-all flex flex-col cursor-pointer border border-transparent">
+<div class="h-32 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cozy and functional apartment interior with soft pastel colors and ergonomic furniture. The space is well-utilized with built-in storage and a comfortable workspace. Sunlight filters through translucent curtains, highlighting the clean lines and polished surfaces. The design reflects a modern SaaS property management aesthetic with a focus on reliability and comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnEsaliCXsEOOvuST7e4Bzd4pcJCwjlARE7inMegIDvcZGR8vQbQ47z0JGnCDrSjRh0csljjdMHGOcNOgem72EYibsRbhV7e1IdnXFIpMjbQ9M-J0pV7B0OTFDpURBkOhijiz5kG6qAZqgnscdh0MMSIQduvy-jy1rFhg01KIqLUHYcMtALfulxdeyL4xyowMCW5BN9oYVAZaIVC_j64auDmZcPf2GpdI2clSFlRql1pg1GH3c00d98s8vclIGVXwuqvzDbtdsJcaE"/>
+</div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-sm text-headline-sm">Phòng P.404</h4>
+<span class="px-xs py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase rounded-md">Trống</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-md">Tầng 4 • 30m² • Penthouse view</p>
+<div class="text-primary font-bold text-headline-sm">4.200.000đ<span class="text-label-sm font-normal text-on-surface-variant">/tháng</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 3: Cấu hình dịch vụ -->
+<section class="hidden step-transition" id="step-content-3">
+<h3 class="font-headline-md text-headline-md mb-xs">Dịch vụ &amp; Chỉ số đầu kỳ</h3>
+<p class="text-body-md text-on-surface-variant mb-lg">Chọn các dịch vụ đi kèm và ghi nhận chỉ số điện nước ban đầu.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Services Checklist -->
+<div class="space-y-md">
+<h4 class="font-label-md text-primary uppercase tracking-wider mb-sm">Dịch vụ đi kèm</h4>
+<div class="space-y-sm">
+<label class="flex items-center justify-between p-md bg-white rounded-xl border border-outline-variant hover:border-primary-container cursor-pointer transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">wifi</span>
+</div>
+<div>
+<p class="font-label-md">Wifi &amp; Internet</p>
+<p class="text-label-sm text-on-surface-variant">100.000đ/phòng</p>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-md bg-white rounded-xl border border-outline-variant hover:border-primary-container cursor-pointer transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<div>
+<p class="font-label-md">Vệ sinh &amp; Rác</p>
+<p class="text-label-sm text-on-surface-variant">50.000đ/người</p>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-md bg-white rounded-xl border border-outline-variant hover:border-primary-container cursor-pointer transition-all">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">moped</span>
+</div>
+<div>
+<p class="font-label-md">Gửi xe</p>
+<p class="text-label-sm text-on-surface-variant">150.000đ/xe</p>
+</div>
+</div>
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Meter Readings -->
+<div class="space-y-md">
+<h4 class="font-label-md text-primary uppercase tracking-wider mb-sm">Chỉ số ban đầu</h4>
+<div class="bg-white p-lg rounded-2xl custom-shadow space-y-lg">
+<div>
+<label class="block text-label-md font-semibold mb-xs">Số Điện (kWh)</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">bolt</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all font-bold text-headline-sm" type="number" value="12450"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-xs">Số Nước (m³)</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">water_drop</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all font-bold text-headline-sm" type="number" value="842"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 4: Thiết lập thời hạn & Tiền cọc -->
+<section class="hidden step-transition" id="step-content-4">
+<h3 class="font-headline-md text-headline-md mb-xs">Thiết lập thời hạn &amp; Tiền cọc</h3>
+<p class="text-body-md text-on-surface-variant mb-lg">Xác định thời gian thuê và các khoản phí bảo đảm.</p>
+<div class="bg-white p-xl rounded-2xl custom-shadow border border-outline-variant/30 grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-lg">
+<div>
+<label class="block text-label-md font-semibold mb-xs">Ngày bắt đầu</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">calendar_today</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all" type="date"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-xs">Ngày kết thúc</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">event_available</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all" type="date"/>
+</div>
+</div>
+</div>
+<div class="space-y-lg">
+<div>
+<label class="block text-label-md font-semibold mb-xs">Tiền đặt cọc (VNĐ)</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">payments</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface border border-outline-variant rounded-xl focus:border-primary focus:ring-2 focus:ring-primary-container/20 transition-all font-bold text-headline-sm text-primary" type="text" value="3.500.000"/>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-xs">Thường bằng 01 tháng tiền phòng.</p>
+</div>
+<div class="p-md bg-primary/5 rounded-xl border border-primary/20">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-body-sm text-on-primary-fixed-variant">Hệ thống sẽ tự động tạo thông báo thu tiền phòng vào ngày 01 hàng tháng.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Sticky Footer Actions -->
+<footer class="bg-white border-t border-outline-variant/30 px-gutter py-md">
+<div class="max-w-4xl mx-auto flex items-center justify-between">
+<button class="invisible px-lg py-sm text-on-surface-variant font-label-md rounded-xl hover:bg-surface-variant transition-all flex items-center gap-xs" id="prev-btn" onclick="prevStep()">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Quay lại
+                </button>
+<div class="flex items-center gap-md">
+<button class="hidden sm:block px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant rounded-xl transition-all">
+                        Lưu nháp
+                    </button>
+<button class="px-xl py-sm bg-primary text-on-primary font-label-md rounded-xl flex items-center gap-xs hover:shadow-lg hover:opacity-90 transition-all shadow-md" id="next-btn" onclick="nextStep()">
+                        Tiếp theo
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="hidden px-xl py-sm bg-primary text-on-primary font-label-md rounded-xl flex items-center gap-xs hover:shadow-lg hover:opacity-90 transition-all shadow-md" id="finish-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Hoàn tất &amp; Ký hợp đồng
+                    </button>
+</div>
+</div>
+</footer>
+</main>
+<!-- Modal: New User Form (Quick Action) -->
+<div class="fixed inset-0 bg-on-surface/50 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300" id="new-user-modal">
+<div class="bg-white w-full max-w-lg rounded-2xl p-xl custom-shadow m-md transform scale-95 transition-transform duration-300">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-sm text-headline-sm">Tạo nhanh khách thuê mới</h3>
+<button class="p-base hover:bg-surface-variant rounded-full transition-all" onclick="toggleNewUserForm()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div>
+<label class="block text-label-sm font-semibold mb-base">Họ và tên</label>
+<input class="w-full px-md py-sm bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-container/20 outline-none" placeholder="VD: Nguyễn Văn A" type="text"/>
+</div>
+<div>
+<label class="block text-label-sm font-semibold mb-base">Số điện thoại</label>
+<input class="w-full px-md py-sm bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-container/20 outline-none" placeholder="09xx xxx xxx" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-semibold mb-base">Số CMND/CCCD</label>
+<input class="w-full px-md py-sm bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-container/20 outline-none" type="text"/>
+</div>
+<div>
+<label class="block text-label-sm font-semibold mb-base">Địa chỉ thường trú</label>
+<input class="w-full px-md py-sm bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary-container/20 outline-none" type="text"/>
+</div>
+</div>
+<div class="mt-xl flex justify-end gap-md">
+<button class="px-md py-sm text-on-surface-variant font-label-md" onclick="toggleNewUserForm()">Hủy</button>
+<button class="px-lg py-sm bg-primary text-on-primary font-label-md rounded-xl hover:opacity-90" onclick="toggleNewUserForm()">Lưu thông tin</button>
+</div>
+</div>
+</div>
+<script>
+        let currentStep = 1;
+
+        function goToStep(step) {
+            // Update current step
+            currentStep = step;
+            
+            // Toggle visibility of step contents
+            for (let i = 1; i <= 4; i++) {
+                const content = document.getElementById(`step-content-${i}`);
+                const indicator = document.getElementById(`step-${i}-indicator`);
+                const label = indicator.nextElementSibling;
+
+                if (i === step) {
+                    content.classList.remove('hidden');
+                    indicator.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                    indicator.classList.add('bg-primary', 'text-on-primary', 'ring-4', 'ring-primary-container/20');
+                    label.classList.add('text-primary', 'font-semibold');
+                    label.classList.remove('text-on-surface-variant', 'font-medium');
+                } else {
+                    content.classList.add('hidden');
+                    indicator.classList.remove('bg-primary', 'text-on-primary', 'ring-4', 'ring-primary-container/20');
+                    indicator.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                    label.classList.remove('text-primary', 'font-semibold');
+                    label.classList.add('text-on-surface-variant', 'font-medium');
+                    
+                    // Style for completed steps
+                    if (i < step) {
+                        indicator.innerHTML = '<span class="material-symbols-outlined text-sm">check</span>';
+                        indicator.classList.add('bg-emerald-500', 'text-white');
+                        indicator.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                    } else {
+                        indicator.innerHTML = i;
+                        indicator.classList.remove('bg-emerald-500', 'text-white');
+                    }
+                }
+            }
+
+            // Update footer buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            if (step === 1) {
+                prevBtn.classList.add('invisible');
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            } else if (step === 4) {
+                prevBtn.classList.remove('invisible');
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.remove('invisible');
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < 4) goToStep(currentStep + 1);
+        }
+
+        function prevStep() {
+            if (currentStep > 1) goToStep(currentStep - 1);
+        }
+
+        function toggleNewUserForm() {
+            const modal = document.getElementById('new-user-modal');
+            const content = modal.querySelector('div');
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    content.classList.add('scale-100');
+                }, 10);
+            } else {
+                modal.classList.remove('opacity-100');
+                content.classList.remove('scale-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Initialize view
+        document.addEventListener('DOMContentLoaded', () => {
+            goToStep(1);
+        });
+    </script>
+</body></html>

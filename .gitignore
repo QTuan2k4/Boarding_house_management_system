@@ -1,0 +1,33 @@
+# Frontend dependencies and builds
+node_modules/
+FE-GoatTuna/node_modules/
+FE-GoatTuna/dist/
+dist/
+
+# Backend target build folder
+target/
+BE-GoatTuna/target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Frontend Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.mock
+.env.production
+FE-GoatTuna/.env*
+
+# Backend Environment files
+BE-GoatTuna/envs/*
+!BE-GoatTuna/envs/.env.template
+logs/
+BE-GoatTuna/logs/

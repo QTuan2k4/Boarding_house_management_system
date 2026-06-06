@@ -1,0 +1,66 @@
+pipeline {
+    agent { label 'jenkins_node' }
+
+    environment {
+        DOCKER_IMAGE = "my-react-app:latest"
+        CONTAINER_NAME = "my-react-app-container"
+        PORT = "8080"
+    }
+
+    stages {
+        stage('Cleanup') {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/goattuna/boarding-house-management-fe.git', 
+                    branch: 'develop', 
+                    credentialsId: 'jenkins-credential'
+            }
+        }
+
+        stage('Check Dockerfile') {
+            steps {
+                script {
+                    sh 'ls -al'
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                script {
+                    docker.build(DOCKER_IMAGE)
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    // Stop and remove any existing container with the same name
+                    sh """
+                    if [ \$(docker ps -q -f name=\${CONTAINER_NAME}) ]; then
+                        docker stop \${CONTAINER_NAME}
+                        docker rm \${CONTAINER_NAME}
+                    fi
+                    """
+
+                    // Run a new container with the specified name and port
+                    sh """
+                    docker run -d --name \${CONTAINER_NAME} -p \${PORT}:5173 \${DOCKER_IMAGE}
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished.'
+        }
+    }
+}

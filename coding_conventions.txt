@@ -1,0 +1,55 @@
+========================================================================
+                      CODING CONVENTIONS - GOATTUNA PROJECT
+========================================================================
+
+I. BACKEND (BE-GoatTuna) - Java Spring Boot
+------------------------------------------------------------------------
+1. Cấu trúc Phân tầng (Architecture Layers)
+   * Controllers (@RestController): Chỉ làm nhiệm vụ điều hướng. Tiếp nhận Request, kiểm tra quyền hạn (Security), gọi Service và trả về DTO. Tuyệt đối không chứa logic nghiệp vụ.
+   * Services (@Service): Nơi chứa 100% business logic. Phải tách biệt Interface (IRoomService) và Implementation (RoomServiceImpl).
+   * Repositories (@Repository): Kế thừa JpaRepository / JpaSpecificationExecutor. Tránh viết Native Query nếu có thể giải quyết bằng JPA Specification hoặc JPQL.
+
+2. Quy chuẩn Viết Code & Tối ưu:
+   * Dependency Injection: Khai báo biến private final và sử dụng @RequiredArgsConstructor của Lombok. Không dùng @Autowired trên field.
+   * Tự động hóa Response (Auto-Wrapping):
+     - Không bọc thủ công new ApiResponse(...) ở Controller.
+     - Controller chỉ trả về Entity/DTO/List. Lớp GlobalResponseAdvice (implement ResponseBodyAdvice) sẽ tự động bọc dữ liệu thành định dạng chuẩn { "code": 200, "message": "OK", "data": {...} }.
+   * Xử lý Ngoại lệ Tập trung:
+     - Ném lỗi nghiệp vụ tại Service bằng throw new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy phòng").
+     - Lớp GlobalExceptionHandler sẽ tự động catch và trả về định dạng { "code": 404, "message": "Không tìm thấy phòng" }.
+   * Data Mapping với MapStruct & Stream API:
+     - Sử dụng MapStruct (@Mapper) để gen code chuyển đổi Entity <-> DTO tự động lúc compile, thay vì viết các hàm get/set thủ công.
+     - Sử dụng tính năng của Java 8+ (Stream API & Lambda expressions) để xử lý các Collections/List.
+       Ví dụ: rooms.stream().map(roomMapper::toDto).collect(Collectors.toList());
+   * Quản lý Cơ sở dữ liệu (Database):
+     - Soft Delete: Cấu hình tự động bằng @SQLDelete(sql = "UPDATE table SET is_active = false WHERE id=?") và @SQLRestriction("is_active = true") ngay trên Entity. Service thao tác delete/select bình thường như vật lý, Hibernate sẽ tự lo phần còn lại.
+     - JPA Auditing: Kế thừa lớp BaseEntity chứa @CreatedDate, @LastModifiedDate, @CreatedBy. Không tự set thời gian bằng tay.
+
+------------------------------------------------------------------------
+II. FRONTEND (FE-GoatTuna) - React & TypeScript
+------------------------------------------------------------------------
+1. Cấu trúc Thư mục (Folder Structure)
+   * src/components: UI components dùng chung (dumb components), nhận dữ liệu hoàn toàn qua props.
+   * src/services: Khai báo API Client bằng Axios (ví dụ: roomAPI.ts).
+   * src/hooks: Custom hooks xử lý logic tái sử dụng.
+   * src/pages: Component chứa logic chính, gọi hooks, gọi API và truyền data xuống components con.
+
+2. Quy chuẩn Viết Code & Tối ưu UI/UX:
+   * Quản lý Form & Validation:
+     - Sử dụng hook `useFormik` kết hợp với thư viện Yup để validation trong các Modal hoặc Form Component (ví dụ: RoomFormModal).
+     - Component quản lý trực tiếp state của form (`formik.values`, `formik.errors`) và truyền prop onChange/onBlur cho các thẻ input, tránh phức tạp hóa bằng Context nếu form không quá sâu.
+   * Quản lý Trạng thái Server (Server State):
+     - Sử dụng TanStack Query (React Query) cho mọi logic fetching dữ liệu.
+     - Loại bỏ việc dùng useEffect + useState thủ công để gọi API. Tận dụng triệt để tính năng caching, auto-refetch và quản lý loading state của TanStack.
+   * Cấu hình API Client (Axios Interceptors):
+     - Tự động attach Bearer Token vào header.
+     - Xử lý tập trung mã lỗi 401 Unauthorized: Tự động gọi refresh token, đưa các request thất bại vào failedQueue và retry sau khi có token mới.
+   * Xử lý Lỗi & Thông báo (Toast Notification):
+     - Không sử dụng thư viện ngoài như `notistack` hay `react-toastify`.
+     - Phải sử dụng custom provider của dự án: import hook `useToast` từ `src/components/common/ToastNotification` để hiển thị thông báo thành công hoặc lỗi (ví dụ: showToast(message, 'error')).
+     - Các lỗi nghiệp vụ từ Backend (AppException) sẽ được cấu hình hiển thị lên UI thông qua thuộc tính `onError` của React Query kết hợp với `useToast`.
+   * Styling (MUI + TailwindCSS):
+     - MUI: Dùng cho các components phức tạp (DataGrid, Select, DatePicker) hoặc thao tác qua thuộc tính sx.
+     - TailwindCSS: Dùng để xây dựng Layout (Flex, Grid, Padding, Margin, Typography).
+     - Lưu ý: Cấu hình thứ tự nạp CSS để tránh xung đột specificity (Tailwind không được ghi đè hỏng UI của MUI).
+========================================================================

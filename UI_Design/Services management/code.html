@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Dịch vụ | PropertEase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-container-highest": "#d8e3fb",
+                    "background": "#f9f9ff",
+                    "surface-container-high": "#dee8ff",
+                    "on-surface": "#111c2d",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-fixed": "#001e2f",
+                    "surface-container": "#e7eeff",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-bright": "#f9f9ff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#4d44e3",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#e1e0ff",
+                    "on-tertiary-container": "#d9d8ff",
+                    "inverse-surface": "#263143",
+                    "tertiary-container": "#4b4dd8",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cfdaf2",
+                    "tertiary": "#3130c0",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-container": "#004666",
+                    "on-primary-container": "#dad7ff",
+                    "on-background": "#111c2d",
+                    "primary": "#3525cd",
+                    "secondary-fixed": "#c9e6ff",
+                    "surface": "#f9f9ff",
+                    "outline-variant": "#c7c4d8",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "outline": "#777587",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "secondary-container": "#39b8fd",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary-fixed-dim": "#89ceff",
+                    "secondary": "#006591",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#d8e3fb",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "1rem",
+                    "xl": "2.5rem",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "lg": "1.5rem",
+                    "xs": "0.5rem",
+                    "sm": "0.75rem",
+                    "base": "4px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+        .sidebar-active { background-color: #4f46e5; color: #ffffff; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Main Shell -->
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col h-full py-lg px-md space-y-base bg-surface-container-low border-r border-outline-variant w-[280px] shrink-0">
+<div class="flex items-center space-x-sm px-xs mb-lg">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">PropertEase</h1>
+<p class="font-label-sm text-label-sm text-outline">Boarding Mgmt</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="bed">bed</span>
+<span class="font-label-md text-label-md">Room Management</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Tenant Records</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg bg-primary-container text-on-primary-container font-semibold transition-all" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="settings_suggest" style="font-variation-settings: 'FILL' 1;">settings_suggest</span>
+<span class="font-label-md text-label-md">Quản lý Dịch vụ</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+</nav>
+<div class="pt-lg border-t border-outline-variant space-y-1">
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:text-primary" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center px-sm py-md rounded-lg text-on-surface-variant hover:bg-error transition-colors group hover:text-on-error" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-30 bg-surface shadow-sm h-16 flex items-center px-gutter shrink-0">
+<div class="flex justify-between items-center w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Quản lý Dịch vụ</h2>
+</div>
+<div class="flex items-center space-x-md">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary focus:outline-none w-64" placeholder="Tìm kiếm dịch vụ..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<div class="flex items-center gap-xs cursor-pointer group">
+<img alt="Admin Profile" class="w-8 h-8 rounded-full border-2 border-surface shadow-sm object-cover" data-alt="Close-up professional portrait of a confident male property manager in a modern office, soft natural lighting, minimal corporate attire, sharp focus, clean indigo and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi0iu-iYGY1CLI9PRr67aYaFNMNGpSNJsrPtn1QfSZCPU63BHSlN5jk1NR5Rf0WFSRxFHPzRMuEcR2vnEn2YVW9utWSUC0t3EfkLpcvvto62kgwHYlfyPak8WmPR2uusEEjv726XDuxQoZiCnOzSDt9dJ2baHrOZ9DLTtsZ7r5z17lOHsKiSTz5fTFMftAUp9Of484oZg5_5d39cGs6laBEz0KammTSqhsThpI-kvcz_xk1DyPmsnxO3zDdUfsG2XyxBkolU-XxqI2"/>
+<span class="hidden lg:block font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Admin Pro</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-gutter max-w-container-max mx-auto w-full space-y-lg">
+<!-- Welcome & Action Row -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+<div>
+<p class="font-body-md text-on-surface-variant">Thiết lập và điều chỉnh các danh mục phí thu hàng tháng.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-lg py-md rounded-xl font-label-md text-label-md shadow-md hover:scale-[1.02] active:scale-95 transition-all" onclick="toggleModal('add-service-modal')">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        Thêm dịch vụ mới
+                    </button>
+</div>
+<!-- Stats/Brief Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-surface-variant flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[28px]">electric_bolt</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Điện</p>
+<p class="font-headline-sm text-headline-sm">3.500đ <span class="text-body-sm font-normal">/kWh</span></p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-surface-variant flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[28px]">water_drop</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Nước</p>
+<p class="font-headline-sm text-headline-sm">25.000đ <span class="text-body-sm font-normal">/m³</span></p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-surface-variant flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[28px]">wifi</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Wifi</p>
+<p class="font-headline-sm text-headline-sm">100.000đ <span class="text-body-sm font-normal">/phòng</span></p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-shadow border border-surface-variant flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[28px]">directions_car</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Gửi xe</p>
+<p class="font-headline-sm text-headline-sm">150.000đ <span class="text-body-sm font-normal">/chiếc</span></p>
+</div>
+</div>
+</div>
+<!-- Main Data Table -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-surface-variant overflow-hidden">
+<div class="px-lg py-md border-b border-surface-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-label-md text-label-md text-on-surface">Danh sách các loại dịch vụ</h3>
+<div class="flex gap-sm">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">file_download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-tight">
+<th class="px-lg py-md font-semibold">Tên dịch vụ</th>
+<th class="px-lg py-md font-semibold">Đơn vị tính</th>
+<th class="px-lg py-md font-semibold">Đơn giá hiện tại</th>
+<th class="px-lg py-md font-semibold">Ngày cập nhật</th>
+<th class="px-lg py-md font-semibold text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1: Điện -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">electric_bolt</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Điện (Sinh hoạt)</span>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-base rounded-full bg-surface-container-high text-on-secondary-container font-label-sm text-label-sm">Theo số kwh</span>
+</td>
+<td class="px-lg py-lg">
+<p class="font-label-md text-label-md text-primary">3.500 đ</p>
+</td>
+<td class="px-lg py-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant">15/10/2023</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-xs">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all" onclick="openPriceUpdate('Điện (Sinh hoạt)', '3.500', 'kWh')">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-error hover:text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Nước -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Nước sạch</span>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-base rounded-full bg-surface-container-high text-on-secondary-container font-label-sm text-label-sm">Theo khối (m³)</span>
+</td>
+<td class="px-lg py-lg">
+<p class="font-label-md text-label-md text-primary">25.000 đ</p>
+</td>
+<td class="px-lg py-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant">01/01/2024</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-xs">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-error hover:text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Wifi -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Internet / Wifi</span>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-base rounded-full bg-surface-container-high text-on-secondary-container font-label-sm text-label-sm">Cố định/Phòng</span>
+</td>
+<td class="px-lg py-lg">
+<p class="font-label-md text-label-md text-primary">100.000 đ</p>
+</td>
+<td class="px-lg py-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant">10/02/2024</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-xs">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-error hover:text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Rác -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Vệ sinh &amp; Rác</span>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-base rounded-full bg-surface-container-high text-on-secondary-container font-label-sm text-label-sm">Theo đầu người</span>
+</td>
+<td class="px-lg py-lg">
+<p class="font-label-md text-label-md text-primary">30.000 đ</p>
+</td>
+<td class="px-lg py-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant">20/03/2024</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-xs">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center text-outline hover:border-error hover:text-error transition-all">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md border-t border-surface-variant flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-outline">Hiển thị 4 trên 4 loại phí dịch vụ</p>
+<div class="flex gap-base">
+<button class="p-xs rounded border border-surface-variant text-outline opacity-50 cursor-not-allowed"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-sm py-base bg-primary text-on-primary rounded font-label-sm">1</button>
+<button class="p-xs rounded border border-surface-variant text-outline hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Footer / Help Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-stretch">
+<div class="bg-primary-container text-on-primary-container p-xl rounded-xl relative overflow-hidden flex flex-col justify-center">
+<div class="relative z-10 space-y-md">
+<h4 class="font-headline-sm text-headline-sm">Bạn cần hỗ trợ cấu hình?</h4>
+<p class="font-body-md text-body-md opacity-90 max-w-sm">Mọi thay đổi về đơn giá sẽ chỉ áp dụng cho các hóa đơn tạo mới. Các hóa đơn cũ sẽ được giữ nguyên giá tại thời điểm tạo.</p>
+<button class="bg-surface text-primary px-lg py-md rounded-xl font-label-md shadow-lg hover:bg-surface-bright transition-colors">Xem hướng dẫn</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[160px] opacity-10 pointer-events-none" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-xl text-center space-y-md group hover:border-primary transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[32px]">history</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Xem lịch sử thay đổi giá</h4>
+<p class="font-body-sm text-body-sm text-outline">Truy xuất log thay đổi và người thực hiện điều chỉnh Master Data.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal: Update Price -->
+<div aria-labelledby="modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 overflow-y-auto" id="update-price-modal" role="dialog">
+<div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+<!-- Background overlay -->
+<div aria-hidden="true" class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('update-price-modal')"></div>
+<span aria-hidden="true" class="hidden sm:inline-block sm:align-middle sm:h-screen">​</span>
+<div class="inline-block align-bottom bg-surface rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-surface-variant">
+<div class="bg-surface px-lg pt-xl pb-lg sm:p-xl sm:pb-lg">
+<div class="sm:flex sm:items-start">
+<div class="mx-auto flex-shrink-0 flex items-center justify-center h-14 w-14 rounded-xl bg-primary-container sm:mx-0 sm:h-12 sm:w-12">
+<span class="material-symbols-outlined text-on-primary-container">price_change</span>
+</div>
+<div class="mt-3 text-center sm:mt-0 sm:ml-lg sm:text-left">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-service-name">Cập nhật đơn giá</h3>
+<div class="mt-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thay đổi đơn giá dịch vụ. Hệ thống sẽ ghi nhận lịch sử thay đổi này.</p>
+</div>
+</div>
+</div>
+<div class="mt-lg space-y-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs">Đơn giá mới (VNĐ)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-md py-lg font-headline-sm text-headline-sm focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-all pr-16" id="new-price-input" placeholder="0" type="text"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 font-label-md text-label-md text-outline" id="unit-label">đ/kWh</span>
+</div>
+</div>
+<div class="bg-tertiary-container/10 border border-tertiary-container/20 p-md rounded-xl flex gap-md">
+<span class="material-symbols-outlined text-tertiary-container">info</span>
+<p class="font-body-sm text-body-sm text-tertiary-container leading-relaxed">
+<strong class="font-semibold">Lưu ý quan trọng:</strong> Mức giá mới này chỉ áp dụng cho các hóa đơn tạo sau thời điểm này. Các hóa đơn hiện tại sẽ không bị ảnh hưởng.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low px-lg py-md sm:px-xl sm:flex sm:flex-row-reverse gap-sm">
+<button class="w-full inline-flex justify-center rounded-xl bg-primary px-lg py-md text-on-primary font-label-md shadow-md hover:opacity-90 active:scale-95 transition-all sm:ml-3 sm:w-auto" onclick="confirmUpdate()" type="button">
+                        Xác nhận thay đổi
+                    </button>
+<button class="mt-3 w-full inline-flex justify-center rounded-xl border border-outline-variant px-lg py-md bg-surface text-on-surface-variant font-label-md hover:bg-surface-variant transition-all sm:mt-0 sm:w-auto" onclick="toggleModal('update-price-modal')" type="button">
+                        Hủy bỏ
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface shadow-[0_-4px_10px_-1px_rgba(0,0,0,0.05)] h-16 flex items-center justify-around px-md z-40 border-t border-outline-variant">
+<a class="flex flex-col items-center gap-1 text-outline transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-semibold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-outline transition-colors" href="#">
+<span class="material-symbols-outlined">bed</span>
+<span class="text-[10px] font-semibold">Phòng</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings_suggest</span>
+<span class="text-[10px] font-semibold">Dịch vụ</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-outline transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] font-semibold">Hóa đơn</span>
+</a>
+</nav>
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function openPriceUpdate(name, currentPrice, unit) {
+            document.getElementById('modal-service-name').innerText = 'Cập nhật giá ' + name;
+            document.getElementById('new-price-input').value = currentPrice;
+            document.getElementById('unit-label').innerText = 'đ/' + unit;
+            toggleModal('update-price-modal');
+        }
+
+        function confirmUpdate() {
+            // Simulated interaction
+            alert('Đã cập nhật đơn giá thành công! Các hóa đơn mới sẽ áp dụng mức giá này.');
+            toggleModal('update-price-modal');
+        }
+
+        // Add a subtle ripple or interaction effect to table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', (e) => {
+                // Ignore if clicked on a button
+                if (e.target.closest('button')) return;
+                
+                const serviceName = row.querySelector('.text-on-surface').innerText;
+                const price = row.querySelector('.text-primary').innerText.replace(' đ', '').trim();
+                const unit = row.querySelector('.bg-surface-container-high').innerText.split('(').pop().replace(')', '').trim() || 'đơn vị';
+                
+                // openPriceUpdate(serviceName, price, unit);
+            });
+        });
+    </script>
+</body></html>

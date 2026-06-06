@@ -1,0 +1,43 @@
+A. Phân hệ ADMIN (Chủ trọ)
+Quản lý Phòng trọ: CRUD thông tin phòng (diện tích, giá cơ bản, trạng thái: Trống/Đang thuê/Bảo trì).
+
+Quản lý Dịch vụ (Master Data):
+
+CRUD các loại phí (Điện, nước, rác, wifi, gửi xe...).
+
+Cấu hình đơn vị tính (theo người, theo khối, theo phòng).
+
+Cập nhật giá: Admin điều chỉnh đơn giá trực tiếp trên hệ thống (ghi đè giá trị cũ). Mức giá mới sẽ chỉ áp dụng cho các hóa đơn được tạo sau thời điểm cập nhật.
+
+Quản lý User & Hợp đồng:
+
+Tạo tài khoản cho người thuê.
+
+Lập hợp đồng, gán user vào phòng, chọn các dịch vụ đi kèm cho phòng đó.
+
+Xử lý logic gia hạn hoặc thanh lý hợp đồng.
+
+Quản lý Hóa đơn & Thanh toán:
+
+Upload file Excel chứa chỉ số điện/nước tháng mới; hệ thống tự động bóc tách dữ liệu.
+
+Tự động tính toán và sinh hóa đơn (Tiền phòng + Tiền dịch vụ + Tiền điện/nước). Lưu ý: Hệ thống sẽ copy đơn giá hiện tại của dịch vụ và lưu chết vào chi tiết hóa đơn.
+
+Xác nhận thu tiền mặt hoặc kiểm soát dòng tiền về qua VNPay.
+
+Báo cáo & Thống kê: Dashboards thống kê doanh thu theo tháng/quý, công suất lấp đầy phòng.
+
+B. Phân hệ USER (Người thuê)
+Thông tin cá nhân: Xem/sửa profile, đổi mật khẩu.
+
+Quản lý Hợp đồng: Xem chi tiết hợp đồng đang hiệu lực, gửi request gia hạn hoặc thông báo chuyển đi.
+
+Hóa đơn & Thanh toán:
+
+Nhận thông báo khi có hóa đơn mới.
+
+Xem chi tiết bóc tách từng khoản phí (chỉ số cũ, chỉ số mới, thành tiền).
+
+Thanh toán trực tuyến qua cổng VNPay.
+
+Hộp thư thông báo: Nhận thông báo chung từ khu trọ hoặc thông báo nhắc nợ tự động.

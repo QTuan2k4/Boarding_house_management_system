@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Home Dashboard - PropertEase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#3525cd",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#777587",
+                      "tertiary": "#3130c0",
+                      "surface-bright": "#f9f9ff",
+                      "secondary-fixed-dim": "#89ceff",
+                      "primary-container": "#4f46e5",
+                      "surface-container": "#e7eeff",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "on-background": "#111c2d",
+                      "surface-variant": "#d8e3fb",
+                      "surface-dim": "#cfdaf2",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#dee8ff",
+                      "secondary": "#006591",
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c7c4d8",
+                      "surface": "#f9f9ff",
+                      "surface-container-highest": "#d8e3fb",
+                      "tertiary-container": "#4b4dd8",
+                      "on-tertiary-fixed": "#07006c",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#004666",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-tint": "#4d44e3",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "secondary-container": "#39b8fd",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#111c2d",
+                      "inverse-surface": "#263143",
+                      "inverse-on-surface": "#ecf1ff",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-surface-variant": "#464555",
+                      "primary-fixed": "#e2dfff",
+                      "background": "#f9f9ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#0f0069",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-primary-container": "#dad7ff",
+                      "surface-container-low": "#f0f3ff",
+                      "on-tertiary-container": "#d9d8ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-secondary-fixed": "#001e2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "0.75rem",
+                      "gutter": "24px",
+                      "base": "4px",
+                      "md": "1rem",
+                      "xl": "2.5rem",
+                      "margin-mobile": "16px",
+                      "xs": "0.5rem",
+                      "lg": "1.5rem",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .ambient-shadow { box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+        .card { background-color: theme('colors.surface-container-lowest'); border-radius: theme('borderRadius.xl'); padding: 2.5rem; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row font-body-md text-body-md">
+<!-- Mobile Top Navigation (Visible only on mobile) -->
+<nav class="md:hidden bg-surface dark:bg-inverse-surface shadow-sm sticky top-0 z-50 flex justify-between items-center w-full px-gutter h-16">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">PropertEase</div>
+<div class="flex items-center gap-sm text-primary dark:text-primary-fixed">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+<img alt="Manager Profile" class="w-8 h-8 rounded-full border border-outline-variant ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD50fFBMvwgBTGKn_xdY-TCdVpiGyeC33P9sdRZvM0GMzPbQNsoJX9weE3ymQl6Ktmv9_jVtC_HJrGkr46mufyei4L6XQWIZ9_RESeyd-4jGEFIZRlhojEC2zRwv1fo_ovZ-lW1IPe33QrpNaQ-m5JnvlPEglfHzpfNVdiZA4R9lIzvgZe0Mna0o4KDgf7j9xowswByH0ORAbkBdPn0HvMDvVnNNLXA9nFo0f6n5fKEdoDeGtdLQTl0pN9EV0RcVYdOp0693sT4yDgW"/>
+</div>
+</nav>
+<!-- Desktop SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-[280px] bg-surface-container-low dark:bg-inverse-surface py-lg px-8 space-y-base sticky top-0 shrink-0">
+<div class="px-4 mb-xl">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed mb-2">PropertEase</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Cổng thông tin khách thuê</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-3 bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold rounded-lg scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Tổng quan
+            </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+                Thanh toán
+            </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">build</span>
+                Bảo trì
+            </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+                Hợp đồng &amp; Tài liệu
+            </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Cài đặt
+            </a>
+</nav>
+<div class="mt-auto space-y-1 pt-xl">
+<button class="w-full flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:opacity-90 transition-opacity">
+                 Gửi yêu cầu
+            </button>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md rounded-lg mt-4" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+                Trung tâm trợ giúp
+            </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+                Đăng xuất
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-h-screen relative overflow-hidden">
+<!-- Desktop TopNavBar (Hidden on Mobile, simplified for tenant view) -->
+<header class="hidden md:flex justify-between items-center w-full px-10 max-w-container-max mx-auto h-16 bg-surface dark:bg-inverse-surface shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-md flex-1">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Chào mừng quay trở lại, Alex</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Tenant Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a young tenant smiling warmly, softly lit against a neutral grey background. The lighting is clean and modern, fitting a high-quality SaaS interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3hwHYKgwXfkN4BiVKOGyRJ6MeeHcXnga-jW3b_Tk_b7jyfH8r1Y556--vxWe6AMm4cw7Kj2EA8pTW4EbuFO9PPubc03Ue7-KhtBK4V6DaD6umzEi33_yRaPCXR_COAt454dEnmwv-Rct89gM9zY_3uFSNEgxuoRWXmxRoACds6KWKE6pQtDSaHSDKJqdGUdmrO_22-008749vY4gHnZtvfzPY78yNjO9ZdS0lWYZwhKoA8HNbS2fQ_4bwh0oHQhK2Nso9SmFhZcmW"/>
+<span class="font-label-md text-label-md text-on-surface">Alex T.</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-10 max-w-container-max mx-auto w-full space-y-gutter pb-32 md:pb-gutter">
+<!-- Welcome Hero -->
+<div class="mb-xl">
+<h2 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-8">Tổng quan</h2>
+<p class="font-body-lg text-on-surface-variant mt-2">Dưới đây là tóm tắt nhanh về hợp đồng thuê hiện tại và các hành động đang chờ xử lý.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Latest Invoice (Primary Action) -->
+<div class="card ambient-shadow md:col-span-2 flex flex-col justify-between relative overflow-hidden border border-outline-variant/30">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
+<div>
+<div class="flex justify-between items-start mb-8">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Hóa đơn mới nhất</h3>
+<p class="font-body-sm text-on-surface-variant">Tháng 6, 2024</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container font-label-sm text-label-sm rounded-full font-semibold uppercase tracking-wider">Đến hạn trong 3 ngày</span>
+</div>
+<div class="my-6">
+<span class="font-body-lg text-on-surface-variant mb-2 block">Tổng số tiền đến hạn</span>
+<div class="font-display-lg text-on-surface mt-1 mb-4">13.500.000đ</div>
+<p class="font-body-sm text-on-surface-variant mt-2 flex items-center">
+<span class="material-symbols-outlined text-[16px] text-outline mr-3">info</span> Bao gồm phí tiện ích.
+                            </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center">
+                            Thanh toán ngay <span class="material-symbols-outlined text-[20px] ml-3">arrow_forward</span>
+</button>
+<button class="flex-1 border border-outline text-on-surface font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-surface-variant transition-colors">
+                            Xem chi tiết
+                        </button>
+</div>
+</div>
+<!-- Current Room Info -->
+<div class="card ambient-shadow flex flex-col border border-outline-variant/30">
+<div class="flex items-center mb-8">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">king_bed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Phòng hiện tại</h3>
+</div>
+<div class="flex-1 space-y-4">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Số phòng</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-2">302</div>
+<div class="font-body-sm text-on-surface-variant">Tầng 3, Khu Bắc</div>
+</div>
+<div class="h-px w-full bg-outline-variant/50"></div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Giá thuê cơ bản</div>
+<div class="font-body-lg text-on-surface font-semibold">12.500.000đ <span class="font-body-sm font-normal text-on-surface-variant">/ tháng</span></div>
+</div>
+</div>
+</div>
+<!-- Contract Summary -->
+<div class="card ambient-shadow border border-outline-variant/30">
+<div class="flex items-center mb-8">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mr-4">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hợp đồng thuê</h3>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-2">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Ngày kết thúc</div>
+<div class="font-body-lg text-on-surface font-semibold">31 Th12, 2024</div>
+</div>
+<div class="font-label-sm text-label-sm text-primary font-semibold">Còn 6 tháng</div>
+</div>
+<!-- Progress bar -->
+<div class="w-full bg-surface-variant rounded-full h-2.5 mt-4 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 50%"></div>
+</div>
+</div>
+<a class="inline-flex items-center font-label-sm text-label-sm text-primary hover:underline mt-4" href="#">
+                        Xem hợp đồng PDF <span class="material-symbols-outlined text-[16px] ml-3">open_in_new</span>
+</a>
+</div>
+<!-- Notifications & Quick Actions -->
+<div class="card ambient-shadow md:col-span-2 flex flex-col border border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-8">Thông báo gần đây</h3>
+<div class="space-y-4">
+<!-- Alert Item -->
+<div class="flex items-start p-4 rounded-lg bg-surface hover:bg-surface-variant transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0 mt-1 mr-4">
+<span class="material-symbols-outlined text-[18px]">build_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-2">
+<h4 class="font-label-md text-label-md text-on-surface">Bảo trì định kỳ</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 giờ trước</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-1">Lịch thay bộ lọc HVAC cho tầng của bạn vào ngày mai từ 10:00 - 14:00.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex items-start p-4 rounded-lg bg-surface hover:bg-surface-variant transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-1 mr-4">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-2">
+<h4 class="font-label-md text-label-md text-on-surface">Nhắc nhở thanh toán</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hôm qua</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-1">Tiền thuê tháng 6 của bạn sẽ đến hạn trong 3 ngày tới. Vui lòng thanh toán đúng hạn để tránh phí phạt.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Landlord Contact -->
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation Shell (Visible only on mobile md:hidden) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface dark:bg-inverse-surface border-t border-outline-variant flex justify-around items-center h-16 z-50 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary dark:text-primary-fixed" href="#">
+<div class="px-4 py-1 bg-primary-container rounded-full mb-1">
+<span class="material-symbols-outlined text-on-primary-container">dashboard</span>
+</div>
+<span class="font-label-sm text-[10px] font-semibold">Tổng quan</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">payments</span>
+<span class="font-label-sm text-[10px]">Thanh toán</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">build</span>
+<span class="font-label-sm text-[10px]">Yêu cầu</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-[10px]">Hồ sơ</span>
+</a>
+</nav>
+</body></html>
